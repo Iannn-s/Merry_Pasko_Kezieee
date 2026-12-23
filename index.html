@@ -480,7 +480,7 @@ if(lit===10&&!tree.classList.contains('done')){tree.classList.add('done');docume
 row.appendChild(b)}tree.appendChild(row)});
 const oldReplay=replay;replay=function(){oldReplay();document.querySelectorAll('.openwhen details').forEach(d=>d.open=false);tree.classList.remove('done');tree.querySelectorAll('.orn').forEach(o=>{o.classList.remove('lit');o.setAttribute('aria-pressed','false')});document.getElementById('treeEnd').classList.remove('show');document.getElementById('treeHint').textContent='Tap each ornament to light our tree.'};
 
-const WISH_URL=''; // paste your Formspree address between the quotes
+const WISH_URL='https://formspree.io/f/xoewppyj'; // paste your Formspree address between the quotes
 if(WISH_URL)document.getElementById('wishNote').textContent='Your wish flies to someone who’d love to help it come true. ♡';
 async function sendWish(){const t=document.getElementById('wishText'),w=t.value.trim();if(!w){t.focus();return}
 if(WISH_URL){try{const d=new FormData();d.append('wish',w);const r=await fetch(WISH_URL,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!r.ok)throw 0}catch(e){toast('It didn’t send. Please try again.');return}}
