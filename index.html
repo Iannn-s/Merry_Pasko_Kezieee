@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#344638">
+<title>A Little Christmas for Kezie</title>
+<style>
+:root{--forest:#344638;--deep:#26372c;--olive:#78866a;--cream:#f6f0e3;--paper:#fffaf0;--gold:#d8bd7c;--red:#a65f58;--ink:#394236}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}.site{min-height:100vh;position:relative;overflow:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}.flake{position:absolute;top:-20px;color:#fff;font-size:12px;opacity:.75;animation:fall linear infinite;text-shadow:0 1px 4px #8b9b82}
+@keyframes fall{to{transform:translateY(110vh) rotate(240deg)}}
+.topline{position:absolute;top:18px;left:0;right:0;text-align:center;color:#f8f2e5;font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;z-index:2}
+.hero{min-height:100svh;background:radial-gradient(ellipse at 50% 20%,#66785f 0,#344638 48%,#26372c 100%);color:var(--cream);display:flex;align-items:center;justify-content:center;text-align:center;padding:90px 22px 60px;position:relative}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#d8bd7c;opacity:.65;font-size:22px;animation:twinkle 2.6s ease-in-out infinite alternate}.hero:before{left:12%;top:28%}.hero:after{right:13%;bottom:24%;animation-delay:1s}
+@keyframes twinkle{to{opacity:.18;transform:scale(.7) rotate(25deg)}}
+.hero-inner{max-width:680px;z-index:1}.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e1d2a9}
+h1{font-size:clamp(44px,9vw,82px);font-weight:normal;line-height:.98;margin:20px 0 18px;letter-spacing:-2px}h1 em{color:#e1c98d;font-weight:normal}
+.subtitle{font-size:18px;line-height:1.7;color:#e9e3d5;max-width:480px;margin:0 auto 30px}
+.snowglobe{width:150px;height:150px;border:2px solid #d8c99f;border-radius:50%;margin:0 auto 28px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#ffffff35,transparent 40%),#ffffff0d;box-shadow:0 0 0 9px #ffffff0b,0 15px 45px #14231955;position:relative}
+.snowglobe:after{content:"";position:absolute;bottom:-12px;width:95px;height:16px;background:#d8c99f;border-radius:50%}
+.globe-art{font-size:66px;filter:drop-shadow(0 6px 5px #14231955);animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.btn{border:0;border-radius:999px;padding:14px 23px;background:var(--gold);color:#29372b;font: bold 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;box-shadow:0 5px 0 #a58d58;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #a58d58}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a58d58}
+.btn.secondary{background:transparent;border:1px solid #b7c0a8;color:var(--cream);box-shadow:none}.btn.secondary:hover{background:#ffffff12}
+main{max-width:900px;margin:auto;padding:70px 20px 90px}.chapter{display:none;animation:appear .7s ease both}.chapter.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.kicker{text-align:center;font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#89927a}
+h2{text-align:center;font-size:clamp(32px,6vw,48px);font-weight:normal;color:var(--forest);margin:12px 0 14px}
+.intro{text-align:center;max-width:580px;margin:0 auto 34px;line-height:1.8;color:#6d7465}
+.panel{max-width:650px;margin:25px auto;background:var(--paper);border:1px solid #e8dfcc;border-radius:18px;padding:clamp(22px,5vw,42px);box-shadow:0 14px 40px #35433312;position:relative}
+.panel:before{content:"";position:absolute;inset:8px;border:1px dashed #d8cdb6;border-radius:12px;pointer-events:none}
+.storytext{position:relative;line-height:1.9;font-size:17px}.storytext p{margin:0 0 15px}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:25px auto;max-width:700px}
+.choice{background:#fffaf0;border:1px solid #e4dac4;border-radius:16px;padding:22px 12px;min-height:145px;color:var(--ink);transition:.2s;box-shadow:0 6px 18px #3446380b}
+.choice:hover{transform:translateY(-5px);border-color:#a7b095}.choice .emoji{display:block;font-size:36px;margin-bottom:12px}.choice strong{display:block;font-size:15px;font-weight:normal}.choice small{display:block;font:11px Arial,sans-serif;color:#879078;margin-top:7px}
+.note{font:italic 14px Georgia,serif;color:#8b8068;text-align:center;margin:16px 0}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.secret{display:none;background:#eef0e5;border-radius:14px;padding:18px;margin:16px 0;text-align:center;line-height:1.7;animation:appear .5s ease}.secret.show{display:block}
+.flower-wrap{text-align:center;padding:12px}.bouquet{font-size:clamp(42px,9vw,70px);line-height:1.45;letter-spacing:5px;filter:drop-shadow(0 5px 3px #34463818);animation:bob 4s ease-in-out infinite}
+.letter-sign{font-style:italic;color:#8a7653;font-size:20px;margin-top:22px}
+.progress{display:flex;justify-content:center;gap:8px;margin:0 auto 30px}.dot{width:7px;height:7px;border-radius:50%;background:#d5d0c1}.dot.on{background:#7e8a6d;width:22px;border-radius:9px}
+footer{text-align:center;padding:35px 20px;color:#7f8875;font:11px Arial,sans-serif;letter-spacing:1px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#26372c;color:#fffaf0;padding:12px 18px;border-radius:999px;font:12px Arial,sans-serif;opacity:0;transition:.3s;z-index:10;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){main{padding:55px 16px 70px}.choice-grid{grid-template-columns:1fr;max-width:330px}.choice{min-height:105px;display:flex;align-items:center;text-align:left;gap:15px;padding:16px}.choice .emoji{margin:0;font-size:34px}.choice small{margin-top:4px}.subtitle{font-size:16px}.panel{padding:24px 22px}.storytext{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+.music-toggle{position:fixed;right:16px;top:16px;z-index:8;border:1px solid #d8c99f;background:#344638;color:#fffaf0;border-radius:999px;padding:10px 13px;font:11px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 5px 18px #17251b30}
+.mascot{position:fixed;left:14px;bottom:14px;z-index:7;display:flex;align-items:flex-end;gap:8px;max-width:min(310px,calc(100vw - 28px));pointer-events:none}
+.mascot-figure{font-size:43px;filter:drop-shadow(0 4px 4px #26372c30);animation:bob 2.8s ease-in-out infinite}
+.mascot-bubble{background:#fffaf0;border:1px solid #e5dbc7;border-radius:14px 14px 14px 3px;padding:10px 13px;font:12px/1.5 Arial,sans-serif;color:#46513f;box-shadow:0 6px 20px #26372c18;opacity:0;transform:translateY(8px);transition:.35s}
+.mascot.show .mascot-bubble{opacity:1;transform:none}
+.hidden-star{position:absolute;right:18px;top:18px;border:0;background:transparent;color:#d5bd7e;font-size:22px;opacity:.38;transition:.2s}
+.hidden-star:hover{opacity:1;transform:rotate(25deg) scale(1.2)}
+.secret-ending{display:none;margin:22px auto 0;max-width:650px;text-align:center;background:#344638;color:#f6f0e3;border-radius:18px;padding:26px;line-height:1.8;animation:appear .7s ease}
+.secret-ending.show{display:block}
+@media(max-width:600px){.music-toggle{top:12px;right:12px;padding:9px 11px}.mascot{bottom:10px;left:10px}.mascot-figure{font-size:36px}.mascot-bubble{font-size:11px;max-width:230px}}
+
+
+/* Photo-story additions */
+.hero-photo{width:min(230px,62vw);aspect-ratio:4/5;margin:0 auto 26px;padding:8px 8px 28px;background:#fffaf0;box-shadow:0 12px 38px #101b1455;transform:rotate(-3deg);position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo:after{content:"a little adventure ♡";position:absolute;bottom:7px;left:0;right:0;text-align:center;color:#65725b;font:italic 12px Georgia,serif}
+.album-wrap{max-width:850px;margin:30px auto 0}
+.album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.photo-card{background:#fffdf6;padding:9px 9px 14px;box-shadow:0 8px 24px #34463814;border:1px solid #e9e1d1;cursor:zoom-in;transition:transform .25s,box-shadow .25s;text-align:center}
+.photo-card:nth-child(3n+1){transform:rotate(-2deg)}.photo-card:nth-child(3n+2){transform:rotate(1.5deg)}.photo-card:nth-child(3n){transform:rotate(-.8deg)}
+.photo-card:hover{transform:translateY(-5px) rotate(0);box-shadow:0 14px 28px #34463824}
+.photo-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#e8e4d8}
+.photo-card figcaption{font:italic 12px Georgia,serif;color:#69745f;padding:10px 3px 0;line-height:1.35}
+.album-note{text-align:center;color:#8a806d;font:italic 14px Georgia,serif;margin:20px auto 0}
+.lightbox{position:fixed;inset:0;z-index:30;background:#17231eeF;display:none;align-items:center;justify-content:center;padding:22px}
+.lightbox.open{display:flex}
+.lightbox-inner{max-width:min(92vw,900px);max-height:90vh;text-align:center;position:relative}
+.lightbox img{max-width:100%;max-height:78vh;object-fit:contain;border:9px solid #fffaf0;border-bottom-width:34px;box-shadow:0 20px 70px #0008}
+.lightbox-caption{color:#fffaf0;font:italic 15px Georgia,serif;margin-top:12px}
+.lightbox-close{position:absolute;right:-12px;top:-14px;border:0;border-radius:50%;width:38px;height:38px;background:#fffaf0;color:#344638;font:22px Arial,sans-serif;cursor:pointer;z-index:2}
+.album-intro{max-width:600px}
+@media(max-width:650px){.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.photo-card{padding:7px 7px 11px}.photo-card figcaption{font-size:11px}.hero-photo{width:min(190px,58vw)}}
+@media(max-width:380px){.album-grid{gap:10px}.photo-card img{aspect-ratio:3/4}}
+
+
+/* ── Christmas keepsake redesign ───────────────────────────────────── */
+:root{
+ --forest:#263d32;--deep:#182b25;--olive:#748568;--cream:#f5f0e6;--paper:#fffdf7;
+ --gold:#d8bd83;--red:#a85f67;--ink:#34453b;--sage:#dce3d3;--blush:#ead0cb;
+}
+body{background:linear-gradient(180deg,#f7f2e9 0%,#f1eee4 55%,#f8f3e9 100%);color:var(--ink)}
+.hero{
+ background:
+  radial-gradient(ellipse at 50% 30%,#60775f 0%,#354e3e 44%,#1c3028 100%);
+}
+.hero:before,.hero:after{content:"✧";font-size:34px;color:#f0d9a4;filter:drop-shadow(0 0 12px #f0d9a455)}
+.hero-inner{animation:hero-arrive 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+.topline{letter-spacing:4px;color:#f5e7c8}
+.eyebrow{color:#f0d9a4}
+h1{line-height:.96;text-shadow:0 8px 30px #101e1850}
+.cover-memory{margin:-13px auto 22px;color:#f0d9a4;font:italic 14px Georgia,serif;letter-spacing:1px;opacity:.95;animation:hero-arrive 1.3s .15s both}
+h1 em{color:#f0d6a0}
+.snowglobe{border-color:#e7d7b0;background:radial-gradient(circle at 32% 25%,#fff8d955,transparent 42%),#ffffff10;box-shadow:0 0 0 10px #ffffff0a,0 18px 55px #101e1855}
+.globe-art{animation:globe-float 4s ease-in-out infinite}
+@keyframes globe-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.hero-photo{border-radius:3px;box-shadow:0 22px 55px #101b1466;animation:photo-sway 6s ease-in-out infinite}
+@keyframes photo-sway{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-7px)}}
+.btn{background:linear-gradient(135deg,#ead6a7,#d4b875);box-shadow:0 5px 0 #a88d56,0 12px 24px #1b2c2240;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,filter .28s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-4px);box-shadow:0 8px 0 #a88d56,0 18px 30px #1b2c2230}
+main{max-width:980px}
+.chapter.active{animation:chapter-enter .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes chapter-enter{from{opacity:0;transform:translateY(28px) scale(.99);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.kicker{color:#9a7954;letter-spacing:3.5px}
+h2{color:#2b4939;letter-spacing:-.7px}
+.intro{color:#697568}
+.panel{border:1px solid #e5dac3;border-radius:24px;background:linear-gradient(145deg,#fffef9,#f8f3e8);box-shadow:0 18px 55px #34463812,0 3px 10px #34463808}
+.panel:before{inset:10px;border-color:#e5d8be;border-radius:17px}
+.choice{border-radius:20px;background:linear-gradient(145deg,#fffef9,#f5f1e6);box-shadow:0 10px 28px #3446380c;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.choice:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 18px 34px #34463818;border-color:#c3a976}
+.choice .emoji{filter:drop-shadow(0 5px 5px #34463816)}
+.progress{gap:10px}
+.dot{width:8px;height:8px;background:#d9d4c6;transition:all .35s}
+.dot.on{background:#748568;width:27px;box-shadow:0 0 0 4px #74856820}
+.music-toggle{background:#263d32;border-color:#e2d0a6;box-shadow:0 8px 24px #182b2540;backdrop-filter:blur(12px)}
+.mascot-figure{animation:mascot-hop 3s ease-in-out infinite}
+@keyframes mascot-hop{0%,84%,100%{transform:translateY(0) rotate(0)}90%{transform:translateY(-12px) rotate(-8deg)}95%{transform:translateY(0) rotate(8deg)}}
+.photo-card{border-radius:4px 4px 2px 2px;box-shadow:0 12px 28px #34463818;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.photo-card:hover{transform:translateY(-9px) rotate(0) scale(1.025);box-shadow:0 22px 40px #34463828}
+.secret{background:linear-gradient(135deg,#eef1e7,#f8eee6);border:1px solid #e4dfcf;border-radius:18px}
+.secret-ending{background:linear-gradient(135deg,#263d32,#3f5a45);box-shadow:0 15px 40px #263d3228}
+footer{color:#8d927f}
+
+/* Illustrated bouquet */
+.bouquet-panel{overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fffdf6 0%,#f7f0e3 75%);padding:24px 22px 34px}
+.bouquet-heading{display:flex;justify-content:center;align-items:center;gap:17px;color:#a38a61;font:10px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;position:relative;z-index:1}
+.bouquet-heading span:nth-child(2){font-size:20px;color:#b66e75}
+.bouquet-stage{position:relative;max-width:570px;margin:0 auto -8px;isolation:isolate}
+.bouquet-glow{position:absolute;width:74%;height:70%;left:13%;top:14%;border-radius:50%;background:#e9e5ce;filter:blur(42px);opacity:.75;z-index:-1;animation:glow-breathe 5s ease-in-out infinite}
+@keyframes glow-breathe{50%{transform:scale(1.12);opacity:.95}}
+.illustrated-bouquet{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 16px 15px #4c56372a)}
+.bouquet-stems path{stroke-dasharray:260;stroke-dashoffset:260;animation:draw-stem 2.1s ease forwards}
+.bouquet-stems path:nth-child(2){animation-delay:.12s}.bouquet-stems path:nth-child(3){animation-delay:.24s}.bouquet-stems path:nth-child(4){animation-delay:.36s}.bouquet-stems path:nth-child(5){animation-delay:.48s}.bouquet-stems path:nth-child(6){animation-delay:.6s}.bouquet-stems path:nth-child(7){animation-delay:.72s}
+@keyframes draw-stem{to{stroke-dashoffset:0}}
+.bouquet-leaves path{transform-box:fill-box;transform-origin:center;animation:leaf-unfurl 1.2s cubic-bezier(.2,.8,.2,1) both}
+.bouquet-leaves path:nth-child(odd){animation-delay:.3s}
+@keyframes leaf-unfurl{from{opacity:0;transform:scale(.15) rotate(-25deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.flower{transform-box:fill-box;transform-origin:center;animation:flower-pop .95s cubic-bezier(.16,1.3,.4,1) both}
+.flower-one{animation-delay:.45s}.flower-two{animation-delay:.62s}.flower-three{animation-delay:.8s}.flower-four{animation-delay:.96s}.flower-five{animation-delay:1.12s}.flower-six{animation-delay:1.28s}.flower-seven{animation-delay:1.44s}
+@keyframes flower-pop{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+.petals{fill:#fffdf4;stroke:#e8dfc9;stroke-width:1.2}
+.flower-center{fill:#e8bd57;stroke:#c99b3e;stroke-width:1.5}
+.sunflower-petals{fill:#e8b94e;stroke:#c99136;stroke-width:1.5}
+.sun-center{fill:#79513b;stroke:#5c3d30;stroke-width:2}
+.sun-seed{fill:#a7784b}
+.bouquet-wrap{filter:drop-shadow(0 8px 5px #4d51351c)}
+.bouquet-sparkle{position:absolute;color:#bd9a5d;font-size:25px;animation:sparkle-drift 3s ease-in-out infinite}
+.sparkle-a{left:9%;top:30%}.sparkle-b{right:9%;top:42%;animation-delay:1s}.sparkle-c{right:19%;top:14%;color:#b66e75;animation-delay:1.6s}
+@keyframes sparkle-drift{0%,100%{transform:translateY(0) scale(.8);opacity:.45}50%{transform:translateY(-13px) scale(1.2);opacity:1}}
+.bouquet-caption{font:italic 15px/1.8 Georgia,serif;color:#8a7657;max-width:450px;margin:0 auto 14px}
+.bouquet-copy{max-width:470px;margin:0 auto}
+.bloom-btn{margin-top:22px;position:relative;z-index:1}
+.bloom-message{max-height:0;opacity:0;overflow:hidden;max-width:440px;margin:0 auto;color:#8d6263;font:italic 15px/1.8 Georgia,serif;transition:max-height .8s ease,opacity .8s ease,margin .8s ease}
+.bloom-message.show{max-height:100px;opacity:1;margin:18px auto 0}
+.bouquet-stage.blooming .flower{animation:bloom-bounce .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bloom-bounce{0%{filter:brightness(1)}45%{filter:brightness(1.25)}100%{filter:brightness(1)}}
+.bouquet-stage.blooming .bouquet-sparkle{animation:sparkle-burst 1.1s ease-out both}
+@keyframes sparkle-burst{0%{opacity:0;transform:scale(.2)}45%{opacity:1;transform:scale(1.6) rotate(35deg)}100%{opacity:.65;transform:scale(1) rotate(0)}}
+@media(max-width:600px){
+ .bouquet-panel{padding:22px 12px 28px}.bouquet-stage{margin-top:10px}
+ .bouquet-heading{font-size:9px;gap:10px}.bouquet-caption{font-size:14px;padding:0 8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-inner,.hero-photo,.globe-art,.mascot-figure,.bouquet-glow,.bouquet-stems path,.bouquet-leaves path,.flower,.bouquet-sparkle{animation:none!important}
+ .bouquet-stems path{stroke-dashoffset:0}
+}
+
+
+.chapter{position:relative}.hidden-star{top:-8px;right:0;font-size:28px;opacity:.6;padding:8px}
+.back{display:block;margin:18px auto 0;background:none;border:0;color:#69745f;text-decoration:underline;font:13px Arial,sans-serif;padding:8px}
+.lb-nav{display:flex;justify-content:center;gap:24px;margin-top:10px}.lb-nav button{width:46px;height:46px;border-radius:50%;border:0;background:#fffaf0;color:#344638;font-size:26px}
+.lightbox img{max-height:70vh}
+.mascot-figure{pointer-events:auto;cursor:pointer}
+main{padding-bottom:140px}
+:focus-visible{outline:3px solid #d8bd83;outline-offset:3px}
+.tree-box{max-width:650px;margin:0 auto;background:#182b25;color:#f5f0e6;border-radius:18px;padding:22px 10px;text-align:center}
+.tree{width:min(100%,360px);margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tree-star{font-size:48px;color:#59675c;transition:.6s}.tree-row{display:flex;gap:10px}
+.orn{width:66px;height:66px;padding:0;border-radius:50%;overflow:hidden;border:3px solid #d8bd83;background:none;transition:.4s}
+.orn img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.35);transition:.6s}
+.orn.lit{box-shadow:0 0 20px 5px #f0d9a4aa;transform:scale(1.08)}.orn.lit img{filter:none}
+.tree.done .tree-star{color:#ffe29a;text-shadow:0 0 25px #ffe29a}
+.tree-end{opacity:0;transition:1s;font-style:italic;font-size:19px;line-height:1.6;padding:0 14px}.tree-end.show{opacity:1}
+.openwhen{max-width:650px;margin:34px auto 0}.openwhen details{background:#fffdf7;border:1px solid #e1d7c0;border-radius:14px;margin:12px 0;padding:0 18px}
+.openwhen summary{cursor:pointer;padding:17px 0;font-size:18px}.openwhen p{line-height:1.8;margin:0;padding:0 0 18px}
+.wish{text-align:center;margin:34px auto 0;max-width:650px}.wish input{display:block;width:100%;padding:14px;margin-bottom:14px;border:1px solid #d8cdb6;border-radius:12px;font:16px Georgia,serif;text-align:center}
+.flying{position:fixed;left:50%;bottom:20%;transform:translateX(-50%);z-index:25;pointer-events:none;color:#b08d3f;font:italic 20px Georgia,serif;text-align:center;animation:rise 3.5s ease-in forwards}
+@keyframes rise{to{bottom:100%;opacity:0}}
+.music-toggle{position:absolute}
+.topline{top:66px;padding:0 16px;line-height:1.6}.hero{padding-top:110px}
+main{padding-top:72px}h1,h2,.storytext{overflow-wrap:break-word}img,svg{max-width:100%}
+@media(max-width:600px){h2{font-size:30px}.topline{letter-spacing:2px;font-size:10px}.orn{width:clamp(48px,17vw,66px);height:clamp(48px,17vw,66px)}.tree-row{gap:6px}.mascot{max-width:260px}}
+</style>
+</head>
+<body>
+<div class="site">
+<button class="music-toggle" id="musicToggle" onclick="toggleMusic()" aria-pressed="false">♫ Music: off</button>
+<div class="mascot" id="mascot" aria-live="polite"><span class="mascot-figure">🐻</span><div class="mascot-bubble" id="mascotBubble">Psst… I helped wrap these presents. I'm very good at bows. 🎀</div></div>
+<div class="snow" id="snow"></div>
+<section class="hero" id="welcome">
+<div class="topline">a tiny christmas story · made with love</div>
+<div class="hero-inner">
+<div class="eyebrow">December, with a little extra magic</div>
+<div class="hero-photo adventure-cover"><img src="images/little-adventure-neon.jpg" alt="A playful photo together on a little adventure"></div>
+<p class="cover-memory">our little adventure ♡</p>
+<h1>A little<br><em>Christmas</em><br>for you.</h1>
+<p class="subtitle">A small story, a few surprises, and a whole lot of appreciation for one very special person.</p>
+<button class="btn" onclick="startStory()">Open your Christmas story ✦</button>
+<p class="note" style="color:#d5d2c4;margin-top:22px">P.S. No elves were harmed in the making of this gift.</p>
+</div>
+</section>
+
+<main>
+<div class="progress" id="progress" aria-label="Story progress" style="display:none">
+<span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+</div>
+
+<section class="chapter" id="chapter1">
+<div class="kicker">Chapter one · A little detour</div>
+<h2>The North Pole has a visitor.</h2>
+<p class="intro">One quiet evening, a tiny Christmas messenger found a note with your name on it. Naturally, they got a little curious.</p>
+<div class="panel">
+<div class="storytext">
+<p>“Kezie?” the little messenger wondered. “I've heard she's been taking care of everyone else all year.”</p>
+<p>So they packed a tiny bag, borrowed a reindeer (who was mostly interested in snacks), and set off to deliver something meant just for you.</p>
+<p style="text-align:center;font-size:27px">🦌 🎒 ✉️</p>
+</div>
+</div>
+<div class="actions"><button class="btn" onclick="nextChapter(2)">Follow the little messenger →</button></div>
+</section>
+
+<section class="chapter" id="chapter2">
+<div class="kicker">Chapter two · Choose a present</div>
+<h2>Three little packages.</h2><button class="hidden-star" aria-label="A hidden star" title="A tiny secret" onclick="unlockSecret()">✦</button>
+<p class="intro">The messenger brought three gifts. They said you can open them in any order. (They also said the reindeer ate the gift receipt.)</p>
+<div class="choice-grid">
+<button class="choice" onclick="reveal('gift1')"><span class="emoji">🎁</span><span><strong>A pocket of sunshine</strong><small>For a day that needs brightening</small></span></button>
+<button class="choice" onclick="reveal('gift2')"><span class="emoji">🧸</span><span><strong>A tiny reminder</strong><small>For when you forget how lovely you are</small></span></button>
+<button class="choice" onclick="reveal('gift3')"><span class="emoji">⭐</span><span><strong>A secret star</strong><small>For a wish just for you</small></span></button>
+</div>
+<div class="secret" id="gift1">☀️ May little things find their way to you: a peaceful morning, a laugh you didn't expect, a warm drink, and a reason to smile when the day gets busy.</div>
+<div class="secret" id="gift2">💌 You spend so much time showing care to other people. I hope you remember that you deserve the same gentleness, patience, and kindness you give so freely.</div>
+<div class="secret" id="gift3">✨ Make a wish, Kezie. I hope the coming year brings you softer days, brave new beginnings, and moments that make your heart feel full.</div>
+<p class="note">Psst… you can open all three. This is a very generous North Pole.</p>
+<div class="actions"><button class="btn" onclick="nextChapter(3)">What's next? →</button></div>
+</section>
+
+<section class="chapter" id="chapter3">
+<div class="kicker">Chapter three · A little something to keep</div>
+<h2>A bouquet that won't wilt.</h2>
+<p class="intro">The messenger couldn't bring real flowers through the snow, so they made you a little digital bouquet instead.</p>
+<div class="panel flower-wrap bouquet-panel">
+<div class="bouquet-heading"><span>picked with care</span><span>♡</span><span>just for you</span></div>
+<div class="bouquet-stage" id="bouquetStage">
+  <div class="bouquet-glow"></div>
+  <svg class="illustrated-bouquet" viewBox="0 0 560 470" role="img" aria-label="A hand-illustrated bouquet of chamomile, daisies, a golden sunflower, and olive-green leaves wrapped in cream paper">
+    <defs>
+      <linearGradient id="wrapPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5df"/><stop offset="1" stop-color="#d9c8a4"/></linearGradient>
+      <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a0a0"/><stop offset="1" stop-color="#a75d64"/></linearGradient>
+      <g id="chamomile">
+        <g class="petals">
+          <ellipse cx="0" cy="-29" rx="8" ry="20"/><ellipse cx="0" cy="-29" rx="8" ry="20" transform="rotate(45)"/><ellipse cx="0" cy="-29" rx="8" ry="20" transform="rotate(90)"/><ellipse cx="0" cy="-29" rx="8" ry="20" transform="rotate(135)"/><ellipse cx="0" cy="-29" rx="8" ry="20" transform="rotate(180)"/><ellipse cx="0" cy="-29" rx="8" ry="20" transform="rotate(225)"/><ellipse cx="0" cy="-29" rx="8" ry="20" transform="rotate(270)"/><ellipse cx="0" cy="-29" rx="8" ry="20" transform="rotate(315)"/>
+        </g><circle class="flower-center" r="12"/>
+      </g>
+      <g id="daisy">
+        <g class="petals">
+          <ellipse cx="0" cy="-26" rx="7" ry="18"/><ellipse cx="0" cy="-26" rx="7" ry="18" transform="rotate(45)"/><ellipse cx="0" cy="-26" rx="7" ry="18" transform="rotate(90)"/><ellipse cx="0" cy="-26" rx="7" ry="18" transform="rotate(135)"/><ellipse cx="0" cy="-26" rx="7" ry="18" transform="rotate(180)"/><ellipse cx="0" cy="-26" rx="7" ry="18" transform="rotate(225)"/><ellipse cx="0" cy="-26" rx="7" ry="18" transform="rotate(270)"/><ellipse cx="0" cy="-26" rx="7" ry="18" transform="rotate(315)"/>
+        </g><circle class="flower-center" r="10"/>
+      </g>
+      <g id="sunflower">
+        <g class="petals sunflower-petals">
+          <ellipse cx="0" cy="-42" rx="10" ry="25"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(30)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(60)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(90)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(120)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(150)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(180)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(210)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(240)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(270)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(300)"/><ellipse cx="0" cy="-42" rx="10" ry="25" transform="rotate(330)"/>
+        </g><circle class="sun-center" r="22"/><circle class="sun-seed" r="14"/>
+      </g>
+    </defs>
+    <g class="bouquet-stems" fill="none" stroke="#667b56" stroke-width="5" stroke-linecap="round">
+      <path d="M280 388 Q250 250 120 92"/><path d="M280 388 Q270 230 205 55"/><path d="M280 388 Q300 230 355 62"/><path d="M280 388 Q330 260 440 126"/><path d="M280 388 Q230 270 55 205"/><path d="M280 388 Q300 260 500 220"/><path d="M280 388 Q280 240 280 105"/>
+    </g>
+    <g class="bouquet-leaves" fill="#71865e" stroke="#526847" stroke-width="1.5">
+      <path d="M236 294 Q170 245 158 279 Q187 317 236 294Z"/><path d="M300 315 Q355 266 382 292 Q358 333 300 315Z"/>
+      <path d="M208 253 Q150 207 132 233 Q157 269 208 253Z"/><path d="M330 250 Q390 205 410 232 Q383 270 330 250Z"/>
+      <path d="M254 345 Q194 310 180 338 Q209 373 254 345Z"/><path d="M306 354 Q366 316 384 345 Q352 378 306 354Z"/>
+      <path d="M266 220 Q215 177 198 202 Q222 237 266 220Z"/><path d="M310 211 Q354 168 374 194 Q350 230 310 211Z"/>
+    </g>
+    <g class="flower flower-one" transform="translate(120 92) scale(.88)"><use href="#chamomile"/></g>
+    <g class="flower flower-two" transform="translate(205 55) scale(.82)"><use href="#daisy"/></g>
+    <g class="flower flower-three" transform="translate(355 62) scale(1.04)"><use href="#sunflower"/></g>
+    <g class="flower flower-four" transform="translate(440 126) scale(.82)"><use href="#chamomile"/></g>
+    <g class="flower flower-five" transform="translate(55 205) scale(.7)"><use href="#daisy"/></g>
+    <g class="flower flower-six" transform="translate(500 220) scale(.7)"><use href="#daisy"/></g>
+    <g class="flower flower-seven" transform="translate(280 105) scale(.7)"><use href="#chamomile"/></g>
+    <path class="bouquet-wrap" d="M152 252 Q280 310 408 252 L345 440 Q280 466 215 440Z" fill="url(#wrapPaper)" stroke="#c6b48e" stroke-width="2"/>
+    <path d="M152 252 Q280 326 408 252" fill="none" stroke="#c6b48e" stroke-width="2"/>
+    <path d="M280 375 C235 330 202 365 242 393 C256 402 269 394 280 384 C291 394 304 402 318 393 C358 365 325 330 280 375Z" fill="url(#ribbon)" stroke="#98535a" stroke-width="2"/>
+    <path d="M280 380 L262 437 L280 428 L298 437Z" fill="#b56b70"/>
+    <text x="280" y="420" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#806c50" letter-spacing="2">KEZIE</text>
+  </svg>
+  <div class="bouquet-sparkle sparkle-a">✦</div><div class="bouquet-sparkle sparkle-b">✧</div><div class="bouquet-sparkle sparkle-c">♡</div>
+</div>
+<p class="bouquet-caption">Chamomile for calm days, a sunflower for your sunshine, and little white blooms for all the kindness you carry.</p>
+<p class="storytext bouquet-copy">A little garden, gathered just for you — because some people deserve flowers that keep blooming.</p>
+<p class="letter-sign">For you, Kezie. Always with care. ♡</p>
+<button class="btn bloom-btn" id="bloomButton" onclick="bloomBouquet()">Make the flowers bloom ✿</button>
+<div class="bloom-message" id="bloomMessage">A little reminder: I hope life gives you the same gentleness you give to everyone else. ♡</div>
+</div>
+<div class="actions"><button class="btn" onclick="nextChapter(4)">Keep going →</button></div>
+</section>
+
+
+<section class="chapter" id="chapter4">
+<div class="kicker">Chapter four · A little scrapbook</div>
+<h2>Some moments are worth keeping.</h2>
+<p class="intro album-intro">A few snapshots, a few silly little memories, and a collection of moments I’m glad I got to share with you. Tap any picture to see it a little closer. ♡</p>
+<div class="album-wrap">
+<div class="album-grid">
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/cafe-camera-moment.webp" data-caption="A little café moment"><img loading="lazy" src="images/cafe-camera-moment.webp" alt="A café table moment"><figcaption>A little café moment</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/behind-the-camera.webp" data-caption="The one behind the camera"><img loading="lazy" src="images/behind-the-camera.webp" alt="Kezie taking a photograph"><figcaption>The one behind the camera</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/mall-moment.jpg" data-caption="A moment in the middle of everything"><img loading="lazy" src="images/mall-moment.jpg" alt="A playful mall moment"><figcaption>A moment in the middle of everything</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-closeup.webp" data-caption="A quiet garden moment"><img loading="lazy" src="images/garden-closeup.webp" alt="A close-up photo together in the garden"><figcaption>A quiet garden moment</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-together.webp" data-caption="A frame worth keeping"><img loading="lazy" src="images/garden-together.webp" alt="Standing together in a green garden"><figcaption>A frame worth keeping</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/close-together.webp" data-caption="A close-up kind of day"><img loading="lazy" src="images/close-together.webp" alt="A close selfie together"><figcaption>A close-up kind of day</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/cafe-together.webp" data-caption="Coffee, cameras, and company"><img loading="lazy" src="images/cafe-together.webp" alt="A café selfie together"><figcaption>Coffee, cameras, and company</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/warm-lanterns.webp" data-caption="Under the warm lights"><img loading="lazy" src="images/warm-lanterns.webp" alt="Warm hanging lanterns at the café"><figcaption>Under the warm lights</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-pose-one.webp" data-caption="One for the scrapbook"><img loading="lazy" src="images/garden-pose-one.webp" alt="A garden portrait together"><figcaption>One for the scrapbook</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-pose-two.webp" data-caption="And one more, just because"><img loading="lazy" src="images/garden-pose-two.webp" alt="Another garden portrait together"><figcaption>And one more, just because</figcaption></figure>
+</div>
+<p class="album-note">Eleven little reminders that ordinary days can become favorite memories. ✨</p>
+</div>
+<div class="actions"><button class="btn" onclick="nextChapter(5)">I saved one more thing for you →</button></div>
+</section>
+
+<section class="chapter" id="chapter5">
+<div class="kicker">Chapter five · A note from me</div>
+<h2>Just between us.</h2>
+<p class="intro">The last package wasn't wrapped in ribbons. It was folded carefully and tucked inside the messenger's coat.</p>
+<div class="panel">
+<div class="storytext">
+<p>Dear Kezie,</p>
+<p>I hope this little corner of Christmas makes you smile, even if just for a moment. I want you to know how much I appreciate having you in my life.</p>
+<p>Your presence has a way of making ordinary days feel a little brighter. Even the smallest things from you can mean more than you probably realize.</p>
+<p>I know you spend so much of your time caring for others. I hope you also make room to care for yourself, to rest without feeling guilty, and to enjoy the little things that make you happy.</p>
+<p>You don't have to be cheerful every day, and you don't have to carry everything on your own. On the difficult days, I hope you remember that you matter beyond everything you do for everyone else.</p>
+<p>Thank you for being you. I'm really grateful our paths crossed.</p>
+<p style="text-align:right">With lots of love and care,<br>always. ♡</p>
+</div>
+</div>
+<div class="actions"><button class="btn" onclick="nextChapter(6)">One last little stop →</button></div>
+</section>
+
+<section class="chapter" id="chapter6">
+<div class="kicker">The last page · Merry Christmas</div>
+<h2>Here's to you, Kezie.</h2>
+<p class="intro">The messenger made it! The reindeer is asleep. The presents are delivered. And there's just one last thing to say.</p>
+<div class="tree-box"><p id="treeHint">Tap each ornament to light our tree.</p><div class="tree" id="tree"><div class="tree-star">★</div></div><p class="tree-end" id="treeEnd">Every light here is a moment with you. I hope we get to hang many more. ♡</p></div>
+<div class="panel">
+<div class="storytext" style="text-align:center">
+<p style="font-size:38px;margin-bottom:20px">🎄 ✨ 🤍 ✨ 🎄</p>
+<p>May your Christmas be filled with warmth, laughter, cozy little moments, and the kind of happiness that stays long after the decorations come down.</p>
+<p>May the coming year be gentle with you. May you find reasons to be proud of yourself, moments to slow down, and beautiful surprises when you least expect them.</p>
+<p><strong>Merry Christmas, my dear Kezie.</strong></p>
+<p>Thank you for being one of the loveliest parts of my year.</p>
+<p style="font-size:25px;margin-top:20px">♡</p>
+</div>
+</div>
+<div class="openwhen"><h2>Open when…</h2><details><summary>💌 you’re tired</summary><p>You’ve done enough for today. Drink some water, put things down and rest. I’m proud of you.</p></details><details><summary>💌 you miss me</summary><p>Look at our photos, then message me. You’re never bothering me.</p></details><details><summary>💌 you need a smile</summary><p>Remember the reindeer still owes you a gift receipt. I’m working on it.</p></details></div>
+<div class="wish"><h2>Make a wish</h2><input id="wishText" maxlength="60" aria-label="Your wish" placeholder="Type it here"><button class="btn" onclick="sendWish()">Send it to the stars</button><p class="note" id="wishNote">Your wish isn’t saved or sent anywhere.</p></div>
+<div class="secret-ending" id="secretEnding">🌟 You found the secret star! Here's one more thing: if I could send you one gift that lasts all year, it would be a little reminder that you are cherished, appreciated, and never have to earn your place in someone's heart. Merry Christmas, Kezie. ♡</div>
+<div class="actions">
+<button class="btn" onclick="replay()">Read our little story again ↻</button>
+<button class="btn secondary" style="color:#52634f;border-color:#9ba58f" onclick="confetti()">A little more magic ✨</button>
+</div>
+</section>
+</main>
+<footer>MADE WITH A LITTLE CHRISTMAS MAGIC · JUST FOR KEZIE ♡</footer>
+<div class="lightbox" id="lightbox" onclick="closePhoto(event)" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lightbox-inner"><button class="lightbox-close" onclick="closePhoto(event)" aria-label="Close photo">×</button><img id="lightboxImage" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div><div class="lb-nav"><button onclick="stepPhoto(-1)" aria-label="Previous photo">‹</button><button onclick="stepPhoto(1)" aria-label="Next photo">›</button></div></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'·';f.style.left=Math.random()*100+'%';f.style.animationDuration=(8+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';f.style.fontSize=(8+Math.random()*10)+'px';snow.appendChild(f)}
+let current=0;
+function startStory(){document.getElementById('welcome').style.display='none';document.getElementById('progress').style.display='flex';showChapter(1);mascotSay('Yay! The story is starting. Follow me, Kezie! 🐾');window.scrollTo({top:0,behavior:'smooth'})}
+function showChapter(n){document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('active'));document.getElementById('chapter'+n).classList.add('active');current=n;document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i<n));}
+function nextChapter(n){showChapter(n);if(n===2)mascotSay('Pick any present! I definitely did not peek. 🎁');else if(n===3)mascotSay('Flowers! I picked the chamomile myself. The sunflower was a last-minute idea. 🌻');else if(n===4)mascotSay('A scrapbook!! I saved these little moments for you. 📸');else if(n===5)mascotSay('Okay, this next part is from the heart. I’ll give you some privacy. 💌');else if(n===6)mascotSay('We made it! One last Christmas wish coming right up. 🎄');window.scrollTo({top:0,behavior:'smooth'})}
+function reveal(id){const el=document.getElementById(id);el.classList.toggle('show');if(el.classList.contains('show')){toast('A little something, just for you ♡');mascotSay(['The sunshine one is my favorite. ☀️','You deserve all the kindness in this note. 🧸','Make a really good wish! ⭐'][['gift1','gift2','gift3'].indexOf(id)])}}
+function replay(){closePhoto({target:document.getElementById('lightbox')});document.getElementById('secretEnding').classList.remove('show');document.querySelectorAll('.secret').forEach(s=>s.classList.remove('show'));document.getElementById('welcome').style.display='flex';document.getElementById('progress').style.display='none';document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('active'));current=0;window.scrollTo({top:0,behavior:'smooth'})}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function confetti(){const symbols=['✦','❄','♡','✧','✿'];for(let i=0;i<26;i++){const s=document.createElement('span');s.textContent=symbols[Math.floor(Math.random()*symbols.length)];s.style.cssText=`position:fixed;z-index:20;left:${Math.random()*100}vw;top:-20px;color:${['#a65f58','#d8bd7c','#78866a','#fff'][Math.floor(Math.random()*4)]};font-size:${12+Math.random()*18}px;pointer-events:none;animation:fall ${3+Math.random()*3}s linear forwards`;document.body.appendChild(s);setTimeout(()=>s.remove(),6500)}toast('A little extra Christmas magic for you!')}
+
+
+function openPhoto(card){
+  const box=document.getElementById('lightbox');
+  document.getElementById('lightboxImage').src=card.dataset.full;
+  document.getElementById('lightboxImage').alt=card.querySelector('img').alt;
+  document.getElementById('lightboxCaption').textContent=card.dataset.caption;
+  box.classList.add('open');document.body.style.overflow='hidden';
+}
+function closePhoto(event){
+  if(event && event.target!==document.getElementById('lightbox') && !event.target.classList.contains('lightbox-close'))return;
+  document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';
+  document.getElementById('lightboxImage').src='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto({target:document.getElementById('lightbox')})});
+
+const mascotLines = [
+  "Psst… I helped wrap these presents. I'm very good at bows. 🎀",
+  "The reindeer says hello. He also says he deserves a snack. 🦌",
+  "Tiny reminder: even the people who care for everyone deserve care, too. 🤍",
+  "I hid a little star somewhere. No pressure… but it's sparkly. ✨",
+  "This is your official permission slip to have a cozy, restful day. 🧸"
+];
+let mascotTimer=null, mascotIndex=0, audioCtx=null, musicTimer=null, musicOn=false;
+function mascotSay(message){
+  const m=document.getElementById('mascot'), b=document.getElementById('mascotBubble');
+  b.textContent=message; m.classList.add('show');
+  clearTimeout(mascotTimer); mascotTimer=setTimeout(()=>m.classList.remove('show'),4800);
+}
+function toggleMusic(){
+  const btn=document.getElementById('musicToggle');
+  if(musicOn){musicOn=false;clearInterval(musicTimer);if(audioCtx){audioCtx.close();audioCtx=null;}btn.textContent='♫ Music: off';btn.setAttribute('aria-pressed','false');toast('Music paused ♡');return;}
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){toast('Your browser does not support the music toggle.');return;}
+  if(navigator.audioSession)navigator.audioSession.type="playback";audioCtx=new AC();musicOn=true;btn.textContent='♫ Music: on';btn.setAttribute('aria-pressed','true');
+  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
+  let n=0;
+  function chime(){
+    if(!audioCtx||!musicOn)return;
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type='sine';osc.frequency.value=notes[n++%notes.length];
+    gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.2,audioCtx.currentTime+.04);
+    gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.85);
+    osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.9);
+  }
+  chime();musicTimer=setInterval(chime,720);toast('A tiny bell melody is playing ♫');
+}
+function bloomBouquet(){
+  const stage=document.getElementById('bouquetStage');
+  const message=document.getElementById('bloomMessage');
+  stage.classList.remove('blooming');
+  void stage.offsetWidth;
+  stage.classList.add('blooming');
+  message.classList.add('show');
+  toast('A whole little garden, just for you. ✿');
+  mascotSay('I picked the sunflower because you bring your own sunshine. 🌻');
+  setTimeout(()=>stage.classList.remove('blooming'),1300);
+}
+function unlockSecret(){
+  document.getElementById('secretEnding').classList.add('show');
+  toast('You found the secret star! ✨');
+  mascotSay('You found it!! I knew you were a good star detective. ⭐');
+}
+
+
+const cards=[...document.querySelectorAll('.photo-card')];let photo=0;
+cards.forEach((c,i)=>{c.addEventListener('click',()=>photo=i);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}})});
+function stepPhoto(d){photo=(photo+d+cards.length)%cards.length;openPhoto(cards[photo])}
+const box=document.getElementById('lightbox');let startX=null;
+box.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
+box.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>50)stepPhoto(d<0?1:-1)});
+document.addEventListener('keydown',e=>{if(box.classList.contains('open')){if(e.key==='ArrowLeft')stepPhoto(-1);if(e.key==='ArrowRight')stepPhoto(1)}});
+for(let n=2;n<=6;n++){const b=document.createElement('button');b.className='back';b.textContent='Back a page';b.onclick=()=>{showChapter(n-1);window.scrollTo({top:0,behavior:'smooth'})};document.getElementById('chapter'+n).appendChild(b)}
+document.querySelector('.mascot-figure').onclick=()=>mascotSay(mascotLines[mascotIndex++%mascotLines.length]);
+
+const tree=document.getElementById('tree');let k=0;
+[1,2,3,4].forEach(size=>{const row=document.createElement('div');row.className='tree-row';
+for(let n=0;n<size;n++){const c=cards[k++],b=document.createElement('button');b.className='orn';b.setAttribute('aria-label','Light: '+c.dataset.caption);b.setAttribute('aria-pressed','false');
+const im=document.createElement('img');im.src=c.dataset.full;im.alt='';im.loading='lazy';b.appendChild(im);
+b.onclick=()=>{b.classList.add('lit');b.setAttribute('aria-pressed','true');const lit=tree.querySelectorAll('.lit').length;
+document.getElementById('treeHint').textContent=lit<10?c.dataset.caption+' · '+lit+' of 10':'Our tree is glowing.';
+if(lit===10&&!tree.classList.contains('done')){tree.classList.add('done');document.getElementById('treeEnd').classList.add('show');confetti()}};
+row.appendChild(b)}tree.appendChild(row)});
+const oldReplay=replay;replay=function(){oldReplay();document.querySelectorAll('.openwhen details').forEach(d=>d.open=false);tree.classList.remove('done');tree.querySelectorAll('.orn').forEach(o=>{o.classList.remove('lit');o.setAttribute('aria-pressed','false')});document.getElementById('treeEnd').classList.remove('show');document.getElementById('treeHint').textContent='Tap each ornament to light our tree.'};
+
+const WISH_URL=''; // paste your Formspree address between the quotes
+if(WISH_URL)document.getElementById('wishNote').textContent='Your wish flies to someone who’d love to help it come true. ♡';
+async function sendWish(){const t=document.getElementById('wishText'),w=t.value.trim();if(!w){t.focus();return}
+if(WISH_URL){try{const d=new FormData();d.append('wish',w);const r=await fetch(WISH_URL,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!r.ok)throw 0}catch(e){toast('It didn’t send. Please try again.');return}}
+const f=document.createElement('div');f.className='flying';f.textContent='★ '+w;document.body.appendChild(f);t.value='';setTimeout(()=>f.remove(),3600);toast('Your wish is on its way ✨')}
+</script>
+</body>
+</html>
