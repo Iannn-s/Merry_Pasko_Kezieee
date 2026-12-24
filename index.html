@@ -192,10 +192,15 @@ main{padding-bottom:140px}
 .wish{text-align:center;margin:34px auto 0;max-width:650px}.wish input{display:block;width:100%;padding:14px;margin-bottom:14px;border:1px solid #d8cdb6;border-radius:12px;font:16px Georgia,serif;text-align:center}
 .flying{position:fixed;left:50%;bottom:20%;transform:translateX(-50%);z-index:25;pointer-events:none;color:#b08d3f;font:italic 20px Georgia,serif;text-align:center;animation:rise 3.5s ease-in forwards}
 @keyframes rise{to{bottom:100%;opacity:0}}
-.music-toggle{position:absolute}
-.topline{top:66px;padding:0 16px;line-height:1.6}.hero{padding-top:110px}
-main{padding-top:72px}h1,h2,.storytext{overflow-wrap:break-word}img,svg{max-width:100%}
-@media(max-width:600px){h2{font-size:30px}.topline{letter-spacing:2px;font-size:10px}.orn{width:clamp(48px,17vw,66px);height:clamp(48px,17vw,66px)}.tree-row{gap:6px}.mascot{max-width:260px}}
+
+/* A warm, visible glow spreads through every bloom when the flower button is pressed. */
+.bouquet-stage.blooming .flower{filter:drop-shadow(0 0 7px #f4d77a) drop-shadow(0 0 16px #e9bd65);}
+.bouquet-stage.blooming .petals{filter:drop-shadow(0 0 5px #fff4c8);}
+.bouquet-stage.blooming .flower-center{filter:drop-shadow(0 0 8px #ffd76b);}
+.bouquet-stage.blooming .sunflower-petals{filter:drop-shadow(0 0 8px #f6c64f) drop-shadow(0 0 17px #e6a92f);}
+.bouquet-stage.blooming .sun-center{filter:drop-shadow(0 0 7px #e8bd57);}
+.bouquet-stage.blooming .bouquet-glow{opacity:1;background:#f5d77c;filter:blur(55px);}
+
 </style>
 </head>
 <body>
@@ -208,7 +213,7 @@ main{padding-top:72px}h1,h2,.storytext{overflow-wrap:break-word}img,svg{max-widt
 <div class="hero-inner">
 <div class="eyebrow">December, with a little extra magic</div>
 <div class="hero-photo adventure-cover"><img src="images/little-adventure-neon.jpg" alt="A playful photo together on a little adventure"></div>
-<p class="cover-memory">our little adventure ♡</p>
+<p class="cover-memory">The North Pole has a visitor. ♡</p>
 <h1>A little<br><em>Christmas</em><br>for you.</h1>
 <p class="subtitle">A small story, a few surprises, and a whole lot of appreciation for one very special person.</p>
 <button class="btn" onclick="startStory()">Open your Christmas story ✦</button>
@@ -218,27 +223,13 @@ main{padding-top:72px}h1,h2,.storytext{overflow-wrap:break-word}img,svg{max-widt
 
 <main>
 <div class="progress" id="progress" aria-label="Story progress" style="display:none">
-<span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+<span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
 </div>
 
 <section class="chapter" id="chapter1">
-<div class="kicker">Chapter one · A little detour</div>
-<h2>The North Pole has a visitor.</h2>
-<p class="intro">One quiet evening, a tiny Christmas messenger found a note with your name on it. Naturally, they got a little curious.</p>
-<div class="panel">
-<div class="storytext">
-<p>“Kezie?” the little messenger wondered. “I've heard she's been taking care of everyone else all year.”</p>
-<p>So they packed a tiny bag, borrowed a reindeer (who was mostly interested in snacks), and set off to deliver something meant just for you.</p>
-<p style="text-align:center;font-size:27px">🦌 🎒 ✉️</p>
-</div>
-</div>
-<div class="actions"><button class="btn" onclick="nextChapter(2)">Follow the little messenger →</button></div>
-</section>
-
-<section class="chapter" id="chapter2">
-<div class="kicker">Chapter two · Choose a present</div>
+<div class="kicker">Chapter one · Choose a present</div>
 <h2>Three little packages.</h2><button class="hidden-star" aria-label="A hidden star" title="A tiny secret" onclick="unlockSecret()">✦</button>
-<p class="intro">The messenger brought three gifts. They said you can open them in any order. (They also said the reindeer ate the gift receipt.)</p>
+<p class="intro">The messenger brought three gifts. They said you can open them in any order.</p>
 <div class="choice-grid">
 <button class="choice" onclick="reveal('gift1')"><span class="emoji">🎁</span><span><strong>A pocket of sunshine</strong><small>For a day that needs brightening</small></span></button>
 <button class="choice" onclick="reveal('gift2')"><span class="emoji">🧸</span><span><strong>A tiny reminder</strong><small>For when you forget how lovely you are</small></span></button>
@@ -247,10 +238,30 @@ main{padding-top:72px}h1,h2,.storytext{overflow-wrap:break-word}img,svg{max-widt
 <div class="secret" id="gift1">☀️ May little things find their way to you: a peaceful morning, a laugh you didn't expect, a warm drink, and a reason to smile when the day gets busy.</div>
 <div class="secret" id="gift2">💌 You spend so much time showing care to other people. I hope you remember that you deserve the same gentleness, patience, and kindness you give so freely.</div>
 <div class="secret" id="gift3">✨ Make a wish, Kezie. I hope the coming year brings you softer days, brave new beginnings, and moments that make your heart feel full.</div>
-<p class="note">Psst… you can open all three. This is a very generous North Pole.</p>
-<div class="actions"><button class="btn" onclick="nextChapter(3)">What's next? →</button></div>
+<p class="note">You can open all three..</p>
+<div class="actions"><button class="btn" onclick="nextChapter(2)">What's next? →</button></div>
 </section>
-
+<section class="chapter" id="chapter2">
+<div class="kicker">Chapter two · A little scrapbook</div>
+<h2>Some moments are worth keeping.</h2>
+<p class="intro album-intro">A few snapshots, a few silly little memories, and a collection of moments I’m glad I got to share with you. Tap any picture to see it a little closer. ♡</p>
+<div class="album-wrap">
+<div class="album-grid">
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/cafe-camera-moment.webp" data-caption="A little café moment"><img loading="lazy" src="images/cafe-camera-moment.webp" alt="A café table moment"><figcaption>A little cafe moment</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/behind-the-camera.webp" data-caption="The one behind the camera"><img loading="lazy" src="images/behind-the-camera.webp" alt="Kezie taking a photograph"><figcaption>The one behind the camera</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/mall-moment.jpg" data-caption="A moment in the middle of everything"><img loading="lazy" src="images/mall-moment.jpg" alt="A playful mall moment"><figcaption>A moment in the middle of everything</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-closeup.webp" data-caption="A quiet garden moment"><img loading="lazy" src="images/garden-closeup.webp" alt="A close-up photo together in the garden"><figcaption>A quiet garden moment</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-together.webp" data-caption="A frame worth keeping"><img loading="lazy" src="images/garden-together.webp" alt="Standing together in a green garden"><figcaption>A frame worth keeping</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/close-together.webp" data-caption="A close-up kind of day"><img loading="lazy" src="images/close-together.webp" alt="A close selfie together"><figcaption>A close-up kind of day</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/cafe-together.webp" data-caption="Coffee, cameras, and company"><img loading="lazy" src="images/cafe-together.webp" alt="A café selfie together"><figcaption>Coffee, cameras, and company</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/warm-lanterns.webp" data-caption="Under the warm lights"><img loading="lazy" src="images/warm-lanterns.webp" alt="Warm hanging lanterns at the café"><figcaption>Under the warm lights</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-pose-one.webp" data-caption="One for the scrapbook"><img loading="lazy" src="images/garden-pose-one.webp" alt="A garden portrait together"><figcaption>One for the scrapbook</figcaption></figure>
+<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-pose-two.webp" data-caption="And one more, just because"><img loading="lazy" src="images/garden-pose-two.webp" alt="Another garden portrait together"><figcaption>And one more, just because</figcaption></figure>
+</div>
+<p class="album-note">Eleven little reminders that ordinary days can become favorite memories. ✨</p>
+</div>
+<div class="actions"><button class="btn" onclick="nextChapter(3)">I saved one more thing for you →</button></div>
+</section>
 <section class="chapter" id="chapter3">
 <div class="kicker">Chapter three · A little something to keep</div>
 <h2>A bouquet that won't wilt.</h2>
@@ -304,56 +315,31 @@ main{padding-top:72px}h1,h2,.storytext{overflow-wrap:break-word}img,svg{max-widt
   <div class="bouquet-sparkle sparkle-a">✦</div><div class="bouquet-sparkle sparkle-b">✧</div><div class="bouquet-sparkle sparkle-c">♡</div>
 </div>
 <p class="bouquet-caption">Chamomile for calm days, a sunflower for your sunshine, and little white blooms for all the kindness you carry.</p>
-<p class="storytext bouquet-copy">A little garden, gathered just for you — because some people deserve flowers that keep blooming.</p>
+<p class="storytext bouquet-copy">A little garden, gathered just for you because some people deserve flowers that keep blooming.</p>
 <p class="letter-sign">For you, Kezie. Always with care. ♡</p>
 <button class="btn bloom-btn" id="bloomButton" onclick="bloomBouquet()">Make the flowers bloom ✿</button>
 <div class="bloom-message" id="bloomMessage">A little reminder: I hope life gives you the same gentleness you give to everyone else. ♡</div>
 </div>
 <div class="actions"><button class="btn" onclick="nextChapter(4)">Keep going →</button></div>
 </section>
-
-
 <section class="chapter" id="chapter4">
-<div class="kicker">Chapter four · A little scrapbook</div>
-<h2>Some moments are worth keeping.</h2>
-<p class="intro album-intro">A few snapshots, a few silly little memories, and a collection of moments I’m glad I got to share with you. Tap any picture to see it a little closer. ♡</p>
-<div class="album-wrap">
-<div class="album-grid">
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/cafe-camera-moment.webp" data-caption="A little café moment"><img loading="lazy" src="images/cafe-camera-moment.webp" alt="A café table moment"><figcaption>A little café moment</figcaption></figure>
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/behind-the-camera.webp" data-caption="The one behind the camera"><img loading="lazy" src="images/behind-the-camera.webp" alt="Kezie taking a photograph"><figcaption>The one behind the camera</figcaption></figure>
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/mall-moment.jpg" data-caption="A moment in the middle of everything"><img loading="lazy" src="images/mall-moment.jpg" alt="A playful mall moment"><figcaption>A moment in the middle of everything</figcaption></figure>
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-closeup.webp" data-caption="A quiet garden moment"><img loading="lazy" src="images/garden-closeup.webp" alt="A close-up photo together in the garden"><figcaption>A quiet garden moment</figcaption></figure>
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-together.webp" data-caption="A frame worth keeping"><img loading="lazy" src="images/garden-together.webp" alt="Standing together in a green garden"><figcaption>A frame worth keeping</figcaption></figure>
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/close-together.webp" data-caption="A close-up kind of day"><img loading="lazy" src="images/close-together.webp" alt="A close selfie together"><figcaption>A close-up kind of day</figcaption></figure>
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/cafe-together.webp" data-caption="Coffee, cameras, and company"><img loading="lazy" src="images/cafe-together.webp" alt="A café selfie together"><figcaption>Coffee, cameras, and company</figcaption></figure>
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/warm-lanterns.webp" data-caption="Under the warm lights"><img loading="lazy" src="images/warm-lanterns.webp" alt="Warm hanging lanterns at the café"><figcaption>Under the warm lights</figcaption></figure>
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-pose-one.webp" data-caption="One for the scrapbook"><img loading="lazy" src="images/garden-pose-one.webp" alt="A garden portrait together"><figcaption>One for the scrapbook</figcaption></figure>
-<figure class="photo-card" tabindex="0" role="button" onclick="openPhoto(this)" data-full="images/garden-pose-two.webp" data-caption="And one more, just because"><img loading="lazy" src="images/garden-pose-two.webp" alt="Another garden portrait together"><figcaption>And one more, just because</figcaption></figure>
-</div>
-<p class="album-note">Eleven little reminders that ordinary days can become favorite memories. ✨</p>
-</div>
-<div class="actions"><button class="btn" onclick="nextChapter(5)">I saved one more thing for you →</button></div>
-</section>
-
-<section class="chapter" id="chapter5">
-<div class="kicker">Chapter five · A note from me</div>
+<div class="kicker">Chapter four · A note from me</div>
 <h2>Just between us.</h2>
 <p class="intro">The last package wasn't wrapped in ribbons. It was folded carefully and tucked inside the messenger's coat.</p>
 <div class="panel">
 <div class="storytext">
 <p>Dear Kezie,</p>
-<p>I hope this little corner of Christmas makes you smile, even if just for a moment. I want you to know how much I appreciate having you in my life.</p>
-<p>Your presence has a way of making ordinary days feel a little brighter. Even the smallest things from you can mean more than you probably realize.</p>
-<p>I know you spend so much of your time caring for others. I hope you also make room to care for yourself, to rest without feeling guilty, and to enjoy the little things that make you happy.</p>
-<p>You don't have to be cheerful every day, and you don't have to carry everything on your own. On the difficult days, I hope you remember that you matter beyond everything you do for everyone else.</p>
+<p>I hope this tiny gift will make you smile, even if just for a moment. I want you to know how much I appreciate having you in my life.</p>
+<p>Your presence has a way of making days feel a little lighter and brighter, even the smallest moments from you means more than you probably realize.</p>
+<p>I know you spend so much time caring for others, i wish you also make room to care for yourself rin kahit kontii. To rest without feeling guilty while enjoying little things that make you happy.</p>
+<p>Just a reminder na u don't have to be cheerful every day, and you don't have to carry everything on your own. Even in difficult days, I hope you remember that you matter beyond everything you do for everyone else.</p>
 <p>Thank you for being you. I'm really grateful our paths crossed.</p>
-<p style="text-align:right">With lots of love and care,<br>always. ♡</p>
+<p style="text-align:right">With lots of love and care,always<br>,Ian.</p>
 </div>
 </div>
-<div class="actions"><button class="btn" onclick="nextChapter(6)">One last little stop →</button></div>
+<div class="actions"><button class="btn" onclick="nextChapter(5)">One last little stop →</button></div>
 </section>
-
-<section class="chapter" id="chapter6">
+<section class="chapter" id="chapter5">
 <div class="kicker">The last page · Merry Christmas</div>
 <h2>Here's to you, Kezie.</h2>
 <p class="intro">The messenger made it! The reindeer is asleep. The presents are delivered. And there's just one last thing to say.</p>
@@ -363,19 +349,29 @@ main{padding-top:72px}h1,h2,.storytext{overflow-wrap:break-word}img,svg{max-widt
 <p style="font-size:38px;margin-bottom:20px">🎄 ✨ 🤍 ✨ 🎄</p>
 <p>May your Christmas be filled with warmth, laughter, cozy little moments, and the kind of happiness that stays long after the decorations come down.</p>
 <p>May the coming year be gentle with you. May you find reasons to be proud of yourself, moments to slow down, and beautiful surprises when you least expect them.</p>
-<p><strong>Merry Christmas, my dear Kezie.</strong></p>
+<p><strong>Merry Christmas, my Kezie.</strong></p>
 <p>Thank you for being one of the loveliest parts of my year.</p>
 <p style="font-size:25px;margin-top:20px">♡</p>
 </div>
 </div>
 <div class="openwhen"><h2>Open when…</h2><details><summary>💌 you’re tired</summary><p>You’ve done enough for today. Drink some water, put things down and rest. I’m proud of you.</p></details><details><summary>💌 you miss me</summary><p>Look at our photos, then message me. You’re never bothering me.</p></details><details><summary>💌 you need a smile</summary><p>Remember the reindeer still owes you a gift receipt. I’m working on it.</p></details></div>
-<div class="wish"><h2>Make a wish</h2><input id="wishText" maxlength="60" aria-label="Your wish" placeholder="Type it here"><button class="btn" onclick="sendWish()">Send it to the stars</button><p class="note" id="wishNote">Your wish isn’t saved or sent anywhere.</p></div>
+<div class="wish"><h2>Make a wish</h2><input id="wishText" maxlength="60" aria-label="Your wish" placeholder="Type it here"><button class="btn" onclick="sendWish()">Send it to the stars</button><p class="note">Your wish will be sent privately as a little Christmas message.</p></div>
 <div class="secret-ending" id="secretEnding">🌟 You found the secret star! Here's one more thing: if I could send you one gift that lasts all year, it would be a little reminder that you are cherished, appreciated, and never have to earn your place in someone's heart. Merry Christmas, Kezie. ♡</div>
 <div class="actions">
 <button class="btn" onclick="replay()">Read our little story again ↻</button>
 <button class="btn secondary" style="color:#52634f;border-color:#9ba58f" onclick="confetti()">A little more magic ✨</button>
 </div>
 </section>
+
+
+
+
+
+
+
+
+
+
 </main>
 <footer>MADE WITH A LITTLE CHRISTMAS MAGIC · JUST FOR KEZIE ♡</footer>
 <div class="lightbox" id="lightbox" onclick="closePhoto(event)" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -389,7 +385,7 @@ for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake'
 let current=0;
 function startStory(){document.getElementById('welcome').style.display='none';document.getElementById('progress').style.display='flex';showChapter(1);mascotSay('Yay! The story is starting. Follow me, Kezie! 🐾');window.scrollTo({top:0,behavior:'smooth'})}
 function showChapter(n){document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('active'));document.getElementById('chapter'+n).classList.add('active');current=n;document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i<n));}
-function nextChapter(n){showChapter(n);if(n===2)mascotSay('Pick any present! I definitely did not peek. 🎁');else if(n===3)mascotSay('Flowers! I picked the chamomile myself. The sunflower was a last-minute idea. 🌻');else if(n===4)mascotSay('A scrapbook!! I saved these little moments for you. 📸');else if(n===5)mascotSay('Okay, this next part is from the heart. I’ll give you some privacy. 💌');else if(n===6)mascotSay('We made it! One last Christmas wish coming right up. 🎄');window.scrollTo({top:0,behavior:'smooth'})}
+function nextChapter(n){showChapter(n);if(n===1)mascotSay('Pick any present! I definitely did not peek. 🎁');else if(n===2)mascotSay('A scrapbook!! I saved these little moments for you. 📸');else if(n===3)mascotSay('Flowers! I picked the chamomile myself. The sunflower was a last-minute idea. 🌻');else if(n===4)mascotSay('Okay, this next part is from the heart. I’ll give you some privacy. 💌');else if(n===5)mascotSay('We made it! One last Christmas wish coming right up. 🎄');window.scrollTo({top:0,behavior:'smooth'})}
 function reveal(id){const el=document.getElementById(id);el.classList.toggle('show');if(el.classList.contains('show')){toast('A little something, just for you ♡');mascotSay(['The sunshine one is my favorite. ☀️','You deserve all the kindness in this note. 🧸','Make a really good wish! ⭐'][['gift1','gift2','gift3'].indexOf(id)])}}
 function replay(){closePhoto({target:document.getElementById('lightbox')});document.getElementById('secretEnding').classList.remove('show');document.querySelectorAll('.secret').forEach(s=>s.classList.remove('show'));document.getElementById('welcome').style.display='flex';document.getElementById('progress').style.display='none';document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('active'));current=0;window.scrollTo({top:0,behavior:'smooth'})}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
@@ -428,7 +424,7 @@ function toggleMusic(){
   if(musicOn){musicOn=false;clearInterval(musicTimer);if(audioCtx){audioCtx.close();audioCtx=null;}btn.textContent='♫ Music: off';btn.setAttribute('aria-pressed','false');toast('Music paused ♡');return;}
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC){toast('Your browser does not support the music toggle.');return;}
-  if(navigator.audioSession)navigator.audioSession.type="playback";audioCtx=new AC();musicOn=true;btn.textContent='♫ Music: on';btn.setAttribute('aria-pressed','true');
+  audioCtx=new AC();musicOn=true;btn.textContent='♫ Music: on';btn.setAttribute('aria-pressed','true');
   const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];
   let n=0;
   function chime(){
@@ -436,7 +432,7 @@ function toggleMusic(){
     const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
     osc.type='sine';osc.frequency.value=notes[n++%notes.length];
     gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.2,audioCtx.currentTime+.04);
+    gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.04);
     gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.85);
     osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.9);
   }
@@ -467,7 +463,7 @@ const box=document.getElementById('lightbox');let startX=null;
 box.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
 box.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>50)stepPhoto(d<0?1:-1)});
 document.addEventListener('keydown',e=>{if(box.classList.contains('open')){if(e.key==='ArrowLeft')stepPhoto(-1);if(e.key==='ArrowRight')stepPhoto(1)}});
-for(let n=2;n<=6;n++){const b=document.createElement('button');b.className='back';b.textContent='Back a page';b.onclick=()=>{showChapter(n-1);window.scrollTo({top:0,behavior:'smooth'})};document.getElementById('chapter'+n).appendChild(b)}
+for(let n=2;n<=5;n++){const b=document.createElement('button');b.className='back';b.textContent='Back a page';b.onclick=()=>{showChapter(n-1);window.scrollTo({top:0,behavior:'smooth'})};document.getElementById('chapter'+n).appendChild(b)}
 document.querySelector('.mascot-figure').onclick=()=>mascotSay(mascotLines[mascotIndex++%mascotLines.length]);
 
 const tree=document.getElementById('tree');let k=0;
@@ -480,11 +476,21 @@ if(lit===10&&!tree.classList.contains('done')){tree.classList.add('done');docume
 row.appendChild(b)}tree.appendChild(row)});
 const oldReplay=replay;replay=function(){oldReplay();document.querySelectorAll('.openwhen details').forEach(d=>d.open=false);tree.classList.remove('done');tree.querySelectorAll('.orn').forEach(o=>{o.classList.remove('lit');o.setAttribute('aria-pressed','false')});document.getElementById('treeEnd').classList.remove('show');document.getElementById('treeHint').textContent='Tap each ornament to light our tree.'};
 
-const WISH_URL='https://formspree.io/f/xoewppyj'; // paste your Formspree address between the quotes
-if(WISH_URL)document.getElementById('wishNote').textContent='Your wish flies to someone who’d love to help it come true. ♡';
-async function sendWish(){const t=document.getElementById('wishText'),w=t.value.trim();if(!w){t.focus();return}
-if(WISH_URL){try{const d=new FormData();d.append('wish',w);const r=await fetch(WISH_URL,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!r.ok)throw 0}catch(e){toast('It didn’t send. Please try again.');return}}
-const f=document.createElement('div');f.className='flying';f.textContent='★ '+w;document.body.appendChild(f);t.value='';setTimeout(()=>f.remove(),3600);toast('Your wish is on its way ✨')}
+async function sendWish(){
+  const t=document.getElementById('wishText');const wish=t.value.trim();
+  if(!wish){t.focus();return;}
+  const button=t.parentElement.querySelector('button');button.disabled=true;button.textContent='Sending…';
+  try{
+    const response=await fetch('https://formspree.io/f/xoewppyj',{
+      method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},
+      body:JSON.stringify({wish:wish,_subject:'A Christmas wish from Kezie’s website'})
+    });
+    if(!response.ok)throw new Error('Form submission failed');
+    const f=document.createElement('div');f.className='flying';f.textContent='★ '+wish;document.body.appendChild(f);setTimeout(()=>f.remove(),3600);
+    t.value='';toast('Your wish has been sent to the stars ✨');
+  }catch(error){toast('Could not send just now. Please try again.');}
+  finally{button.disabled=false;button.textContent='Send it to the stars';}
+}
 </script>
 </body>
 </html>
